@@ -5,4 +5,4 @@ f=[x[0] for x in json.load(open(F,encoding='utf8')) if x[0].startswith(pre)]
 q=json.load(open('src/data/questions.json',encoding='utf8'));m={x['id']:x for x in (q if isinstance(q,list) else q['questions'])}
 print('total',len(f))
 for i in f[off:off+n]:
-    x=m[i]; print(f"## {i} ans={x['answer']}\n{x['text']}\n"+' | '.join(f"{k}:{v}" for k,v in x['options'].items())+f"\n{x['explanation'].split(chr(10),1)[-1].strip()}\n")
+    x=m[i]; print(f"## {i} ans={x['answer']}\n{x['text']}\n"+' | '.join(f"{k}:{v}" for k,v in x['options'].items())+f"\n{x["explanation"].split(chr(10),1)[-1].strip()[:600]}\n")
