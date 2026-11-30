@@ -1,11 +1,11 @@
 # usage: python patch_apply.py patches.json out_batch.json
-# patches: {id: {"ops": [[old,new],...], "append": "text for 補充 (optional)", "category": "..."}}
+# patches: {id: {"replace": "full new text (optional)", "ops": [[old,new],...], "append": "text for 補充 (optional)", "category": "..."}}
 import json,sys
 P=json.load(open(sys.argv[1],encoding='utf8'))
 q=json.load(open('src/data/questions.json',encoding='utf8'));m={x['id']:x for x in q}
 out={};cats={}
 for k,v in P.items():
-    e=m[k]['explanation']
+    e=v.get('replace',m[k]['explanation'])
     for old,new in v.get('ops',[]):
         if old not in e: sys.exit(f'NOT FOUND in {k}: {old[:40]}')
         e=e.replace(old,new,1)
